@@ -1,0 +1,19 @@
+{
+ "name": "Corripaese",
+ "short_name": "Corripaese",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "portrait",
+ "background_color": "#27a5f2",
+ "theme_color": "#27a5f2",
+ "icons": [
+  {
+   "src": "icona.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
