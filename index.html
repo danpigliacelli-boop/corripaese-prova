@@ -128,7 +128,7 @@ function profile(c,th){INIZIO=c&&c.inizio||0;VIE=c?c.vie:[[160,1],[360,th=="mare
  else{LEN=800;ZONE=[];const k={borgo:1,mare:.35,citta:.55}[th]||1,w=Math.PI*2/LEN;EL=d=>k*(7*Math.sin(d*w*3)+2.6*Math.sin(d*w*7))}}
 
 /* ---------- Motore grafico: resa cartoon ---------- */
-const T=THREE,renderer=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'});
+const T=THREE,renderer=(()=>{try{return new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}catch(e){$('go').textContent='Grafica 3D non disponibile';$('go').insertAdjacentHTML('afterend','<p role="alert"><b>Questo browser non riesce a mostrare la grafica 3D. Apri il link con Safari o Chrome aggiornati, oppure prova da un altro telefono.</b></p>');throw e}})();
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(62,1,.1,420),bend={value:new T.Vector2(0,.0009)};
 /* Livelli: [scala, alta, motion blur]. In automatico si scende se il telefono fatica */
 const dp=devicePixelRatio||1,LV=[[Math.min(1.5,dp),1,1],[Math.min(1.2,dp),1,1],[1,1,0],[Math.min(1.2,dp),0,0],[1,0,0],[.8,0,0]];
